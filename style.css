@@ -1,14 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,700;0,900;1,400&family=Barlow+Condensed:wght@700;900&display=swap');
+
 
 /* ── TOKENS ───────────────────────────────────────────────── */
 :root {
-  --paper:    #f5f4f0;
+  --paper:    #f7f6f2;
   --ink:      #1a1a18;
   --ink-mid:  #4a4a46;
   --ink-faint:#9a9a96;
-  --dot-color: rgba(26,26,24,0.18);
+  --dot-color: rgba(26,26,24,0.15);
   --dot-size:  1.5px;
-  --dot-gap:   22px;
+  --dot-gap:   20px;
   --max:       900px;
 }
 
@@ -22,7 +22,7 @@ body {
   background-image: radial-gradient(circle, var(--dot-color) var(--dot-size), transparent var(--dot-size));
   background-size: var(--dot-gap) var(--dot-gap);
   color: var(--ink);
-  font-family: 'Barlow', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-weight: 400;
   line-height: 1.6;
   min-height: 100vh;
@@ -30,19 +30,19 @@ body {
 
 /* ── TYPOGRAPHY ───────────────────────────────────────────── */
 .display {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-weight: 900;
   font-size: clamp(3.5rem, 10vw, 7rem);
   line-height: 0.92;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  text-transform: none;
 }
 
 h2 {
-  font-family: 'Barlow', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-weight: 700;
   font-size: clamp(1rem, 2vw, 1.1rem);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-mid);
   margin-bottom: 0.5rem;
