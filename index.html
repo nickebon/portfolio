@@ -118,6 +118,65 @@
       text-transform: uppercase;
       color: #9a9a96;
     }
+
+    .nav-pane {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      display: flex;
+      flex-direction: column;
+      background: transparent;
+      z-index: 3;
+    }
+
+    .nav-pane-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #9a9a96;
+      margin-bottom: 0.5rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    .nav-pane-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .nav-pane-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-pane-item::before {
+      content: '●';
+      font-size: 6px;
+      color: #1a1a18;
+      flex-shrink: 0;
+    }
+
+    .nav-pane-link {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9a9a96;
+      text-decoration: none;
+      transition: color 0.2s;
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    .nav-pane-link:hover {
+      color: #1a1a18;
+    }
+
+    .dot-circle.active {
+      transform: scale(1.7);
+    }
   </style>
 </head>
 <body>
@@ -132,31 +191,55 @@
     </div>
 
     <div class="orbit" id="orbit">
-      <a href="cover-letter.html" class="dot-node" data-angle="-95">
+      <a href="cover-letter.html" class="dot-node" data-angle="-95" data-nav="cover-letter">
         <div class="dot-circle"></div>
         <span class="dot-label">Cover Letter</span>
       </a>
-      <a href="reflections.html" class="dot-node" data-angle="-55">
+      <a href="reflections.html" class="dot-node" data-angle="-55" data-nav="reflections">
         <div class="dot-circle"></div>
         <span class="dot-label">Reflections</span>
       </a>
-      <a href="NicolasEbon_Resume.pdf" target="_blank" class="dot-node" data-angle="20">
+      <a href="NicolasEbon_Resume.pdf" target="_blank" class="dot-node" data-angle="20" data-nav="cv">
         <div class="dot-circle"></div>
         <span class="dot-label">Download CV</span>
       </a>
-      <a href="skills.html" class="dot-node" data-angle="130">
+      <a href="skills.html" class="dot-node" data-angle="130" data-nav="skills">
         <div class="dot-circle"></div>
         <span class="dot-label">Skills</span>
       </a>
-      <a href="projects.html" class="dot-node" data-angle="155">
+      <a href="projects.html" class="dot-node" data-angle="155" data-nav="projects">
         <div class="dot-circle"></div>
         <span class="dot-label">Projects</span>
       </a>
-      <a href="about.html" class="dot-node" data-angle="-175">
+      <a href="about.html" class="dot-node" data-angle="-175" data-nav="about">
         <div class="dot-circle"></div>
         <span class="dot-label">About</span>
       </a>
     </div>
+
+    <nav class="nav-pane">
+      <span class="nav-pane-label">Navigate</span>
+      <ul class="nav-pane-list">
+        <li class="nav-pane-item">
+          <a href="cover-letter.html" class="nav-pane-link" data-nav="cover-letter">Cover Letter</a>
+        </li>
+        <li class="nav-pane-item">
+          <a href="reflections.html" class="nav-pane-link" data-nav="reflections">Reflections</a>
+        </li>
+        <li class="nav-pane-item">
+          <a href="NicolasEbon_Resume.pdf" class="nav-pane-link" target="_blank" data-nav="cv">Download CV</a>
+        </li>
+        <li class="nav-pane-item">
+          <a href="skills.html" class="nav-pane-link" data-nav="skills">Skills</a>
+        </li>
+        <li class="nav-pane-item">
+          <a href="projects.html" class="nav-pane-link" data-nav="projects">Projects</a>
+        </li>
+        <li class="nav-pane-item">
+          <a href="about.html" class="nav-pane-link" data-nav="about">About</a>
+        </li>
+      </ul>
+    </nav>
 
 
   </div>
@@ -176,6 +259,34 @@
     }
     placeOrbitDots();
     window.addEventListener('resize', placeOrbitDots);
+
+    // Handle nav pane link hover interactions
+    const navLinks = document.querySelectorAll('.nav-pane-link');
+    navLinks.forEach(link => {
+      const navId = link.dataset.nav;
+      const dotNode = document.querySelector(`[data-nav="${navId}"]`);
+      const dotLabel = dotNode ? dotNode.querySelector('.dot-label') : null;
+      
+      link.addEventListener('mouseenter', () => {
+        if (dotNode) {
+          dotNode.querySelector('.dot-circle').classList.add('active');
+        }
+        if (dotLabel) {
+          dotLabel.style.opacity = '1';
+          dotLabel.style.transform = 'translateY(0)';
+        }
+      });
+      
+      link.addEventListener('mouseleave', () => {
+        if (dotNode) {
+          dotNode.querySelector('.dot-circle').classList.remove('active');
+        }
+        if (dotLabel) {
+          dotLabel.style.opacity = '0';
+          dotLabel.style.transform = 'translateY(3px)';
+        }
+      });
+    });
   </script>
 </body>
 </html>
